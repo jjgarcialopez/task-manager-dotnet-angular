@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TaskService } from './services/task.service';
 import { TaskItem } from './models/task-item.model';
@@ -13,7 +13,7 @@ import { TaskItem } from './models/task-item.model';
 export class App implements OnInit {
   private taskService = inject(TaskService);
 
-  tasks: TaskItem[] = [];
+  tasks = signal<TaskItem[]>([]);
   newTitle = '';
   newDescription = '';
   editingTask: TaskItem | null = null;
@@ -24,7 +24,7 @@ export class App implements OnInit {
 
   loadTasks(): void {
     this.taskService.getTasks().subscribe(data => {
-      this.tasks = data;
+      this.tasks.set(data);
     });
   }
 

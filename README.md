@@ -1,31 +1,59 @@
-# Task Manager — Full Stack REST API Application
+# Task Manager
 
-A full-stack CRUD web application built to manage daily tasks, featuring a RESTful API in **.NET / C#**, a relational database in **PostgreSQL**, and a reactive frontend in **Angular**.
+A full-stack task management application with an Angular frontend, an ASP.NET Core REST API, and PostgreSQL persistence.
 
-## Tech Stack
+## Screenshot
 
-- **Backend:** C#, ASP.NET Core Web API, Entity Framework Core, Swagger (OpenAPI)
-- **Frontend:** Angular, TypeScript, HTML5, CSS3
-- **Database:** PostgreSQL
-- **Version Control:** Git & GitHub
+Preview of the interface with sample tasks:
+
+![Task Manager interface with sample tasks](docs/images/task-manager.png)
 
 ## Features
 
-- **Create** new tasks with title and optional description (`POST /api/tasks`)
-- **Read** all tasks ordered by creation date (`GET /api/tasks`)
-- **Update** task details or toggle completion status (`PUT /api/tasks/{id}`)
-- **Delete** tasks permanently (`DELETE /api/tasks/{id}`)
-- Persistent storage with PostgreSQL and automated schema migrations via EF Core
+- Create, list, update, complete, and delete tasks.
+- Persist tasks in PostgreSQL using Entity Framework Core migrations.
+- Explore the API with Swagger while the backend is running.
 
-## Prerequisites
+## Tech stack
 
-- [.NET SDK 8+](https://dotnet.microsoft.com/download)
-- [Node.js](https://nodejs.org/) & [Angular CLI](https://angular.dev/)
-- [PostgreSQL](https://www.postgresql.org/)
+- **Backend:** C#, ASP.NET Core 8, Entity Framework Core
+- **Frontend:** Angular, TypeScript
+- **Database:** PostgreSQL
 
-## Getting Started
+## Run locally
 
-### 1. Clone the repository
-```bash
-git clone [https://github.com/YOUR_USERNAME/task-manager.git](https://github.com/YOUR_USERNAME/task-manager.git)
-cd task-manager
+### Prerequisites
+
+- .NET 8 SDK
+- Node.js and npm
+- PostgreSQL
+
+### Backend
+
+Create a PostgreSQL database named `taskmanager_db`, then configure the connection string with .NET User Secrets:
+
+```powershell
+cd backend
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=taskmanager_db;Username=YOUR_USER;Password=YOUR_PASSWORD"
+dotnet tool install --global dotnet-ef --version 8.0.34
+dotnet ef database update
+dotnet run --urls http://localhost:5298
+```
+
+### Frontend
+
+In another terminal, from the repository root:
+
+```powershell
+cd frontend
+npm install
+npm start
+```
+
+Open `http://localhost:4200`. The frontend calls the API at `http://localhost:5298`.
+
+## GitHub About
+
+Suggested description: **A full-stack task manager built with ASP.NET Core, Angular, and PostgreSQL.**
+
+Suggested topics: `csharp`, `dotnet`, `angular`, `typescript`, `postgresql`, `rest-api`, `fullstack`.
