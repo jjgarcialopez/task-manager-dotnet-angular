@@ -1,0 +1,55 @@
+<div class="container">
+  <h1>Task Manager</h1>
+
+  <form class="task-form" (ngSubmit)="saveTask()">
+    <input
+      type="text"
+      [(ngModel)]="newTitle"
+      name="title"
+      placeholder="Task title..."
+      required
+    />
+    <input
+      type="text"
+      [(ngModel)]="newDescription"
+      name="description"
+      placeholder="Description (optional)..."
+    />
+    <div class="form-actions">
+      <button type="submit">
+        {{ editingTask ? 'Update Task' : 'Add Task' }}
+      </button>
+      @if (editingTask) {
+        <button type="button" class="cancel-btn" (click)="cancelEdit()">
+          Cancel
+        </button>
+      }
+    </div>
+  </form>
+
+  <ul class="task-list">
+    @for (task of tasks; track task.id) {
+      <li [class.completed]="task.isCompleted">
+        <div class="task-info">
+          <input
+            type="checkbox"
+            [checked]="task.isCompleted"
+            (change)="toggleComplete(task)"
+          />
+          <div>
+            <strong>{{ task.title }}</strong>
+            @if (task.description) {
+              <p>{{ task.description }}</p>
+            }
+          </div>
+        </div>
+        <div class="actions">
+          <button class="edit-btn" (click)="startEdit(task)">Edit</button>
+          <button class="delete-btn" (click)="deleteTask(task.id)">Delete</button>
+        </div>
+      </li>
+    } @empty {
+      <p class="empty-msg">No tasks yet. Add your first one above!</p>
+    }
+  </ul>
+</div>
